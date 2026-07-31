@@ -1,0 +1,182 @@
+/* Общие стили */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2b2d42;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+.book-container {
+    perspective: 2000px;
+}
+
+.book {
+    width: 350px;
+    height: 480px;
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+}
+
+.month-page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 8px;
+    border: 1px solid #999;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.page-content {
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 5;
+    position: relative;
+}
+
+/* --- ИЮЛЬ (Солнечный, клубничный, грибной дождь) --- */
+.july {
+    /* Градиент ярко-солнечного неба и золотого тепла */
+    background: linear-gradient(180deg, #ffb74d 0%, #ffe082 40%, #ff8a65 100%);
+    color: #4e2710;
+    z-index: 10;
+    box-shadow: inset 0 0 60px rgba(255, 111, 0, 0.3);
+}
+
+.july h2 {
+    color: #d84315; /* Сочный клубнично-красный */
+    margin: 0 0 15px;
+    font-size: 3.5em;
+    text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.6);
+}
+
+/* --- АВГУСТ (Холодный дождь, тучи, тыквы) --- */
+.august {
+    background: linear-gradient(180deg, #4a6572 0%, #263238 50%, #e65100 100%);
+    color: #ffffff;
+    z-index: 5;
+}
+
+.august h2 {
+    color: #ffb74d;
+    margin: 0 0 15px;
+    font-size: 3.5em;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.days { font-size: 1.3em; margin: 0; font-weight: bold; }
+.quote { font-style: italic; margin-top: 25px; line-height: 1.4; }
+.july .quote { color: #5d2e0a; }
+.august .quote { color: #eceff1; }
+.bottom-icon { font-size: 2em; margin-top: 15px; }
+
+/* Искорки и Листья */
+.sparkle, .leaf {
+    position: absolute;
+    font-size: 1.8em;
+    z-index: 4;
+    animation: float 4s infinite ease-in-out;
+}
+
+.sp1 { top: 10%; left: 15%; animation-delay: 0s; }
+.sp2 { top: 15%; right: 15%; animation-delay: 1s; }
+.sp3 { top: 75%; left: 10%; animation-delay: 2s; }
+
+.leaf1 { left: 15%; animation: fall 5s infinite linear; }
+.leaf2 { left: 50%; animation: fall 7s infinite linear 1s; }
+.leaf3 { left: 80%; animation: fall 4.5s infinite linear 2s; }
+
+@keyframes float {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+    50% { transform: scale(1.3) rotate(15deg); opacity: 1; }
+}
+
+@keyframes fall {
+    0% { top: -10%; transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(15px) rotate(180deg); }
+    100% { top: 105%; transform: translateX(-15px) rotate(360deg); }
+}
+
+/* Контейнер и анимации Дождя */
+.rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Грибной дождь в Июле: тонкий, сверкающий золотом */
+.july-drop {
+    position: absolute;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.95));
+    width: 2px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #fff;
+    animation: rain-fall 0.6s infinite linear;
+}
+
+/* Холодный дождь в Августе: темнее и длиннее */
+.august-drop {
+    position: absolute;
+    background: linear-gradient(transparent, rgba(200, 230, 255, 0.6));
+    width: 1px;
+    height: 30px;
+    opacity: 0.7;
+    animation: rain-fall 0.8s infinite linear;
+}
+
+@keyframes rain-fall {
+    0% { transform: translateY(-30px); }
+    100% { transform: translateY(500px); }
+}
+
+/* Переворот страницы */
+.page-flip {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.page-flip .front { z-index: 2; transform: rotateY(0deg); }
+.page-flip .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #d7ccc8 0%, #cfd8dc 100%);
+    border-radius: 8px;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    box-shadow: inset 10px 0 20px rgba(0,0,0,0.2);
+    pointer-events: none;
+}
+
+.page-flip.turn {
+    transform: rotateY(-180deg);
+}
